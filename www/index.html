@@ -137,6 +137,2371 @@
       padding: 16px;
       min-width: 0;
     }
+    .conn-panel { grid-column: 1 / -1; }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .conn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .conn-grid { grid-template-columns: 1fr; }
+    }
+
+    .conn-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .conn-card.is-connected { border-color: rgba(34, 197, 94, 0.5); }
+    .conn-card.is-failed { border-color: rgba(239, 68, 68, 0.55); background: rgba(127, 29, 29, 0.16); }
+    .conn-card.is-connecting { border-color: rgba(245, 158, 11, 0.5); }
+
+    .conn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .conn-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .conn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .qr-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+      width: fit-content;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .conn-msg {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      min-height: 17px;
+    }
+    .conn-card.is-failed .conn-msg { color: #fca5a5; }
+    .conn-card.is-connected .conn-msg { color: #86efac; }
+
+    .conn-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .conn-bar-footer {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .cluster-screen {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0f172a, #172554);
+      border: 2px solid rgba(56, 189, 248, 0.35);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+    }
+
+    .cluster-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .cluster-center {
+      text-align: center;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .active-icon-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 38px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .active-icon-box img { width: 100%; height: 100%; object-fit: cover; }
+    .active-app-title { font-size: clamp(20px, 3vw, 32px); font-weight: 800; }
+    .active-app-sub {
+      color: var(--muted);
+      font-size: 12px;
+      max-width: 90%;
+      word-break: break-word;
+    }
+
+    .cluster-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button.btn {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.btn.primary { background: var(--accent); color: #061224; border-color: transparent; }
+    button.btn.ok { background: var(--ok); color: #05200e; border-color: transparent; }
+    button.btn.danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+    button.btn.warn { background: var(--warn); color: #1c1102; border-color: transparent; }
+    button.btn.sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+    button.btn:active { transform: scale(0.98); }
+
+    .toolbar-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .empty-apps {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 20px 10px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .app-tile {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 28px 11px 11px;
+      border-radius: 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      width: 100%;
+    }
+    .app-tile.active {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .app-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      background: rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .app-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+    .app-meta { min-width: 0; flex: 1; }
+    .app-meta strong { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-meta small { display: block; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .remove-app {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(15, 23, 42, 0.88);
+      color: #fca5a5;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .setting-row small { display: block; color: var(--muted); font-size: 11px; }
+
+    select, input[type="text"], input[type="search"], input[type="checkbox"] {
+      accent-color: var(--accent);
+    }
+    select, input[type="text"], input[type="search"] {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    dialog {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 0;
+      width: min(620px, calc(100vw - 24px));
+      max-height: 90dvh;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    dialog[open] { display: flex; flex-direction: column; }
+    dialog::backdrop {
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-head {
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .modal-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-title-row h3 { margin: 0; font-size: 16px; }
+
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .modal-body {
+      padding: 12px 16px;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 180px;
+    }
+
+    .picker-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .picker-controls input[type="search"] { flex: 1; min-width: 170px; }
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .banner-warn {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    /* QR Scanner Viewfinder */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 560px) {
+      .qr-grid { grid-template-columns: 1fr; }
+    }
+
+    .qr-video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #020617;
+      border: 1px solid var(--border);
+    }
+    .qr-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .qr-reticle {
+      position: absolute;
+      inset: 16%;
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      box-shadow: 0 0 0 999px rgba(2, 6, 23, 0.45);
+      pointer-events: none;
+    }
+    .qr-overlay-msg {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(2, 6, 23, 0.78);
+      color: #e2e8f0;
+      font-size: 11px;
+      text-align: center;
+    }
+    .qr-result-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .qr-result-box.ok { border-color: rgba(34, 197, 94, 0.5); }
+    .qr-result-box.warn { border-color: rgba(245, 158, 11, 0.5); }
+    .qr-kv {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 10px;
+      margin: 8px 0 10px;
+      font-size: 12px;
+    }
+    .qr-kv span { color: var(--muted); }
+    .qr-kv code {
+      word-break: break-all;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #e2e8f0;
+    }
+    .qr-raw {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      word-break: break-all;
+      color: #cbd5e1;
+      margin: 8px 0;
+    }
+
+    .picker-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .picker-list { grid-template-columns: 1fr; }
+    }
+
+    .picker-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+    .picker-item.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .picker-item input[type="checkbox"] { width: 17px; height: 17px; flex-shrink: 0; }
+
+    .picker-status {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .modal-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 999;
+      max-width: calc(100vw - 24px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+  <script src="jsQR.js"></script>
+</head>
+<body>
+  <div class="rotate-banner">
+    Pusingkan telefon ke <strong>Landscape</strong> untuk paparan meter RT5.
+  </div>
+
+  <header>
+    <div class="brand">
+      <span>Cyclone RT5</span>
+      <span class="badge" id="modeBadge">Web Preview</span>
+    </div>
+
+    <div class="status-group">
+      <button class="pill" id="wifiPill" type="button">
+        <span class="dot" id="wifiDot"></span>
+        <span>Wi-Fi: <strong id="wifiState">Putus</strong></span>
+      </button>
+      <button class="pill" id="btPill" type="button">
+        <span class="dot" id="btDot"></span>
+        <span>BT: <strong id="btState">Putus</strong></span>
+      </button>
+      <button class="pill" id="wakeBtn" type="button">
+        <span class="dot warn" id="wakeDot"></span>
+        <span>Keep Screen: <strong id="wakeState">Auto</strong></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Panel Sambungan Wi-Fi & Bluetooth -->
+    <section class="card conn-panel" id="connPanel">
+      <h2>
+        <span>Sambungan Motor (Wi-Fi Direct &amp; Bluetooth)</span>
+        <span style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn primary sm" id="scanQrTopBtn" type="button">📷 Scan QR Motor</button>
+          <button class="btn ok sm" id="connectAllBtn" type="button">Connect Semua</button>
+          <button class="btn danger sm" id="disconnectAllBtn" type="button">Disconnect Semua</button>
+        </span>
+      </h2>
+
+      <div class="conn-grid">
+        <!-- Kad Wi-Fi -->
+        <div class="conn-card" id="wifiCard">
+          <div class="conn-top">
+            <div class="conn-name">📶 Wi-Fi / Wi-Fi Direct</div>
+            <span class="conn-badge">
+              <span class="dot" id="wifiCardDot"></span>
+              <span id="wifiCardState">Putus</span>
+            </span>
+          </div>
+          <div class="qr-tag" id="wifiQrTag" hidden></div>
+          <div class="conn-msg" id="wifiMsg">Tekan Scan QR atau Connect untuk mula menyambung Wi-Fi.</div>
+          <div class="conn-actions">
+            <button class="btn primary sm" id="wifiConnectBtn" type="button">Connect</button>
+            <button class="btn warn sm" id="wifiReconnectBtn" type="button" hidden>Reconnect</button>
+            <button class="btn danger sm" id="wifiDisconnectBtn" type="button" hidden>Disconnect</button>
+            <button class="btn sm" id="wifiScanBtn" type="button">📷 Scan QR</button>
+            <button class="btn sm" id="wifiSettingsBtn" type="button" hidden>Buka Tetapan Wi-Fi</button>
+            <button class="btn sm" id="wifiForgetQrBtn" type="button" hidden>Padam QR</button>
+          </div>
+        </div>
+
+        <!-- Kad Bluetooth -->
+        <div class="conn-card" id="btCard">
+          <div class="conn-top">
+            <div class="conn-name">🎧 Bluetooth</div>
+            <span class="conn-badge">
+              <span class="dot" id="btCardDot"></span>
+              <span id="btCardState">Putus</span>
+            </span>
+          </div>
+          <div class="qr-tag" id="btQrTag" hidden></div>
+          <div class="conn-msg" id="btMsg">Tekan Scan QR atau Connect untuk mula menyambung Bluetooth.</div>
+          <div class="conn-actions">
+            <button class="btn primary sm" id="btConnectBtn" type="button">Connect</button>
+            <button class="btn warn sm" id="btReconnectBtn" type="button" hidden>Reconnect</button>
+            <button class="btn danger sm" id="btDisconnectBtn" type="button" hidden>Disconnect</button>
+            <button class="btn sm" id="btScanBtn" type="button">📷 Scan QR</button>
+            <button class="btn sm" id="btSettingsBtn" type="button" hidden>Buka Tetapan Bluetooth</button>
+            <button class="btn sm" id="btForgetQrBtn" type="button" hidden>Padam QR</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="conn-bar-footer">
+        <span id="connHint">Pilih <strong>Scan QR</strong> untuk imbas QR Wi-Fi atau Bluetooth pada skrin motor RT5. Jika gagal sambung, butang <strong>Reconnect</strong> akan muncul.</span>
+        <label class="inline-check" id="simFailWrap">
+          <input type="checkbox" id="simFailChk" />
+          Uji gagal sambung (mod preview web)
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Skrin Utama Motor (Landscape)</span>
+        <span id="clock" style="font-variant-numeric: tabular-nums;">--:--</span>
+      </h2>
+
+      <div class="cluster-screen">
+        <div class="cluster-top">
+          <span>MOD: <strong id="modeLabel">SINGLE APP</strong></span>
+          <span>RESOLUSI: <strong id="resLabel">1280×720</strong></span>
+        </div>
+
+        <div class="cluster-center">
+          <div class="active-icon-box" id="activeIconBox">🗺️</div>
+          <div class="active-app-title" id="activeTitle">Tiada App Dipilih</div>
+          <div class="active-app-sub" id="activeDesc">Tekan "+ Tambah Aplikasi" untuk pilih daripada semua app dalam telefon anda.</div>
+        </div>
+
+        <div class="cluster-actions">
+          <button class="btn primary" id="launchBtn" type="button">Buka App</button>
+          <button class="btn" id="fullscreenBtn" type="button">Fullscreen</button>
+          <button class="btn" id="lockBtn" type="button">Kunci Sentuh</button>
+        </div>
+      </div>
+
+      <p class="note">
+        <strong>Nota:</strong> Di Android 10+, sambungan Wi-Fi melalui QR (<code>WifiNetworkSpecifier</code>) tidak memutuskan data mudah alih 4G/5G telefon anda. Sambungan ini mengurus radio Wi-Fi/Bluetooth sahaja dan tidak mengubah protokol skrin khas CarbitRide.
+      </p>
+    </section>
+
+    <aside class="card">
+      <h2>
+        <span>Aplikasi Dipilih</span>
+        <button class="btn primary sm" id="openPickerBtn" type="button">+ Tambah Aplikasi</button>
+      </h2>
+
+      <div class="toolbar-row">
+        <button class="btn sm" id="exportAppsBtn" type="button">Export JSON</button>
+        <button class="btn sm" id="importAppsBtn" type="button">Import JSON</button>
+        <input type="file" id="importFileInput" accept="application/json" hidden />
+      </div>
+
+      <div class="apps-grid" id="appsGrid"></div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Buka terus bila tekan jubin</strong>
+          <small>Lancar app serta-merta tanpa tekan "Buka App"</small>
+        </div>
+        <input type="checkbox" id="directLaunch" />
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Anti-disconnected</strong>
+          <small>Auto-retry sekali lagi sebelum papar Reconnect</small>
+        </div>
+        <input type="checkbox" id="antiDisconnect" checked />
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Encoding / Resolusi</strong>
+          <small>Padanan nisbah skrin meter</small>
+        </div>
+        <select id="resSelect">
+          <option value="1280×720">Hard code (1280×720)</option>
+          <option value="1920×1080">Soft code (1920×1080)</option>
+          <option value="1024×600">Compact (1024×600)</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Transport pilihan</strong>
+          <small>Untuk butang Connect Semua</small>
+        </div>
+        <select id="transportSelect">
+          <option value="wifi+bt">Wi-Fi Direct + BT Audio</option>
+          <option value="wifi">Wi-Fi Direct sahaja</option>
+          <option value="bt">Bluetooth sahaja</option>
+        </select>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Dialog Scan QR Wi-Fi & Bluetooth -->
+  <dialog id="qrDialog">
+    <div class="modal-head">
+      <div class="modal-title-row">
+        <h3>Imbas QR Skrin Motor RT5</h3>
+        <button class="btn sm" id="closeQrDialogBtn" type="button">Tutup</button>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" id="qrTabAuto" type="button">Auto-kesan</button>
+        <button class="tab-btn" id="qrTabWifi" type="button">📶 QR Wi-Fi</button>
+        <button class="tab-btn" id="qrTabBt" type="button">🎧 QR Bluetooth</button>
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <div class="qr-grid">
+        <div>
+          <div class="qr-video-wrap" id="qrVideoWrap">
+            <video id="qrVideo" playsinline autoplay muted></video>
+            <div class="qr-reticle"></div>
+            <div class="qr-overlay-msg" id="qrOverlayMsg">Sedia untuk imbas QR...</div>
+          </div>
+          <canvas id="qrCanvas" hidden></canvas>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div id="qrStatusText" style="font-size:12px;color:var(--muted);line-height:1.45;">
+            Halakan kamera belakang ke salah satu QR (Wi-Fi atau Bluetooth) di skrin motor RT5.
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn primary sm" id="qrStartCamBtn" type="button">Mula Kamera</button>
+            <button class="btn sm" id="qrTorchBtn" type="button" hidden>Lampu Suluh</button>
+            <button class="btn sm" id="qrFileBtn" type="button">🖼️ Gambar / Foto</button>
+            <input type="file" id="qrFileInput" accept="image/*" capture="environment" hidden />
+          </div>
+
+          <label class="inline-check" style="margin-top:4px;">
+            <input type="checkbox" id="rememberQrPwdChk" checked />
+            Simpan kata laluan Wi-Fi QR untuk Reconnect
+          </label>
+
+          <div style="border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">
+            <label for="qrManualInput" style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px;">
+              Uji teks QR secara manual (pilihan):
+            </label>
+            <div style="display:flex;gap:6px;">
+              <input id="qrManualInput" type="text" placeholder="WIFI:T:WPA;S:... atau AA:BB:CC:DD:EE:FF" />
+              <button class="btn sm" id="qrManualParseBtn" type="button">Semak</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="qrResultBox" class="qr-result-box" hidden></div>
+    </div>
+  </dialog>
+
+  <!-- Dialog Pilih Semua App Telefon -->
+  <dialog id="pickerDialog">
+    <div class="modal-head">
+      <div class="modal-title-row">
+        <h3>Tambah Aplikasi daripada Fon</h3>
+        <button class="btn sm" id="closeDialogBtn" type="button">Tutup</button>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabInstalled" type="button">Semua App dalam Fon</button>
+        <button class="tab-btn" id="tabManual" type="button">Tambah Manual / URL</button>
+      </div>
+    </div>
+
+    <div class="modal-body" id="installedPane">
+      <div class="banner-warn" id="webOnlyBanner" hidden>
+        Anda sedang membuka mod <strong>pelayar web</strong>. Pengimbasan semua aplikasi terpasang hanya berfungsi selepas projek ini di-<em>build</em> menjadi <strong>APK Android</strong> melalui GitHub Actions. Anda boleh guna tab <strong>Manual / URL</strong> untuk ujian.
+      </div>
+
+      <div class="picker-controls">
+        <input type="search" id="pickerSearch" placeholder="Cari nama app atau package..." />
+        <label class="inline-check">
+          <input type="checkbox" id="includeSystemChk" checked />
+          Tunjuk app sistem
+        </label>
+        <button class="btn sm" id="rescanBtn" type="button">Imbas Semula</button>
+      </div>
+
+      <div id="pickerCount" style="font-size:12px;color:var(--muted);margin-bottom:8px;"></div>
+      <div id="pickerStatus" class="picker-status" hidden></div>
+      <div class="picker-list" id="pickerList"></div>
+    </div>
+
+    <div class="modal-body" id="manualPane" hidden>
+      <form id="manualForm">
+        <div class="field">
+          <label for="manualName">Nama Aplikasi</label>
+          <input id="manualName" type="text" required placeholder="Contoh: Waze / Grab / Dashcam" />
+        </div>
+        <div class="field">
+          <label for="manualIcon">Ikon (Emoji)</label>
+          <input id="manualIcon" type="text" maxlength="4" value="📱" />
+        </div>
+        <div class="field">
+          <label for="manualUrl">URL / Deep Link (pilihan)</label>
+          <input id="manualUrl" type="text" placeholder="Contoh: waze:// atau https://maps.google.com" />
+        </div>
+        <div class="field">
+          <label for="manualDesc">Catatan</label>
+          <input id="manualDesc" type="text" placeholder="Contoh: Navigasi utama" />
+        </div>
+        <button class="btn primary" type="submit">Simpan Shortcut Manual</button>
+      </form>
+    </div>
+
+    <div class="modal-foot" id="installedFooter">
+      <span id="selectedCountText" style="font-size:12px;color:var(--muted);">0 dipilih</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn sm" id="cancelPickerBtn" type="button">Batal</button>
+        <button class="btn primary sm" id="savePickerBtn" type="button">Simpan Pilihan</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'rt5_ridedeck_selected_v2';
+    const PREFS_KEY = 'rt5_ridedeck_prefs_v2';
+    const QR_STORAGE_KEY = 'rt5_ridedeck_qr_v1';
+
+    const MAX_RETRIES = 2;
+    const POLL_INTERVAL_MS = 1200;
+    const CHECKS_PER_ATTEMPT = 4;
+    const WEB_CONNECT_MS = 1500;
+
+    const isNativePlatform = Boolean(
+      window.Capacitor &&
+      typeof window.Capacitor.isNativePlatform === 'function' &&
+      window.Capacitor.isNativePlatform()
+    );
+
+    const InstalledAppsPlugin =
+      window.Capacitor?.Plugins?.InstalledApps ||
+      (typeof window.Capacitor?.registerPlugin === 'function'
+        ? window.Capacitor.registerPlugin('InstalledApps')
+        : null);
+
+    const DeviceLinkPlugin =
+      window.Capacitor?.Plugins?.DeviceLink ||
+      (typeof window.Capacitor?.registerPlugin === 'function'
+        ? window.Capacitor.registerPlugin('DeviceLink')
+        : null);
+
+    const isNativeAndroid = Boolean(isNativePlatform && InstalledAppsPlugin);
+    const isNativeDeviceLink = Boolean(isNativePlatform && DeviceLinkPlugin);
+
+    const modeBadge = document.getElementById('modeBadge');
+    if (isNativeAndroid) {
+      modeBadge.textContent = 'Android Native';
+      modeBadge.classList.add('native');
+    }
+
+    if (isNativeDeviceLink) {
+      document.getElementById('simFailWrap').hidden = true;
+      document.getElementById('connHint').textContent =
+        'Tekan Scan QR untuk imbas QR Wi-Fi/Bluetooth pada skrin motor RT5. Jika gagal sambung, butang Reconnect & Buka Tetapan akan muncul.';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]
+      ));
+    }
+
+    function isSafeDataImage(src) {
+      return typeof src === 'string' && src.startsWith('data:image/png;base64,');
+    }
+
+    function renderIconHtml(icon, fallback = '📱') {
+      if (isSafeDataImage(icon)) return `<img src="${icon}" alt="" />`;
+      return escapeHtml(icon || fallback);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2900);
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    function loadSavedQr() {
+      try {
+        const raw = localStorage.getItem(QR_STORAGE_KEY);
+        if (!raw) return { wifi: null, bt: null };
+        const parsed = JSON.parse(raw);
+        return {
+          wifi: parsed?.wifi?.ssid ? parsed.wifi : null,
+          bt: (parsed?.bt?.address || parsed?.bt?.name) ? parsed.bt : null
+        };
+      } catch (_) {
+        return { wifi: null, bt: null };
+      }
+    }
+
+    const savedQr = loadSavedQr();
+    let sessionWifiPassword = savedQr.wifi?.password || '';
+
+    function persistSavedQr() {
+      try {
+        const rememberPwd = document.getElementById('rememberQrPwdChk').checked;
+        const payload = {
+          wifi: savedQr.wifi
+            ? {
+                ssid: savedQr.wifi.ssid,
+                security: savedQr.wifi.security,
+                hidden: Boolean(savedQr.wifi.hidden),
+                password: rememberPwd ? (sessionWifiPassword || savedQr.wifi.password || '') : ''
+              }
+            : null,
+          bt: savedQr.bt ? { address: savedQr.bt.address || '', name: savedQr.bt.name || '' } : null
+        };
+        localStorage.setItem(QR_STORAGE_KEY, JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    function loadApps() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (_) {}
+      return isNativeAndroid
+        ? []
+        : [
+            { id: 'url_maps', name: 'Google Maps', icon: '🗺️', url: 'https://maps.google.com', desc: 'Shortcut web preview' },
+            { id: 'url_ytm', name: 'YouTube Music', icon: '▶️', url: 'https://music.youtube.com', desc: 'Shortcut web preview' }
+          ];
+    }
+
+    function saveApps() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.apps));
+      } catch (_) {
+        try {
+          const slim = state.apps.map(a => ({ ...a, icon: a.packageName ? '📱' : a.icon }));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(slim));
+          showToast('Storan ikon penuh — disimpan tanpa imej ikon.');
+        } catch (__) {
+          showToast('Gagal menyimpan senarai aplikasi.');
+        }
+      }
+    }
+
+    const state = {
+      apps: loadApps(),
+      activeId: null,
+      installedCache: null,
+      draftSelected: new Set(),
+      locked: false,
+      wakeLock: null,
+      barcodeDetector: null
+    };
+    state.activeId = state.apps[0]?.id || null;
+
+    // Status sambungan Wi-Fi dan Bluetooth
+    const conn = {
+      wifi: {
+        label: 'Wi-Fi',
+        status: 'disconnected',
+        message: 'Tekan Scan QR atau Connect untuk mula menyambung Wi-Fi.',
+        attempt: 0,
+        manualDisconnect: false,
+        needsSettings: false,
+        runId: 0,
+        timerId: null
+      },
+      bt: {
+        label: 'Bluetooth',
+        status: 'disconnected',
+        message: 'Tekan Scan QR atau Connect untuk mula menyambung Bluetooth.',
+        attempt: 0,
+        manualDisconnect: false,
+        needsSettings: false,
+        runId: 0,
+        timerId: null
+      }
+    };
+
+    const STATUS_META = {
+      disconnected: { text: 'Putus', dot: 'dot' },
+      connecting: { text: 'Menyambung...', dot: 'dot connecting' },
+      connected: { text: 'Disambung', dot: 'dot ok' },
+      failed: { text: 'Gagal sambung', dot: 'dot err' }
+    };
+
+    function renderConnCard(type) {
+      const c = conn[type];
+      const meta = STATUS_META[c.status];
+
+      document.getElementById(type + 'Dot').className = meta.dot;
+      document.getElementById(type + 'State').textContent =
+        c.status === 'failed' ? 'Gagal' : meta.text;
+
+      const card = document.getElementById(type + 'Card');
+      card.className = 'conn-card' +
+        (c.status === 'connected' ? ' is-connected' : '') +
+        (c.status === 'failed' ? ' is-failed' : '') +
+        (c.status === 'connecting' ? ' is-connecting' : '');
+
+      document.getElementById(type + 'CardDot').className = meta.dot;
+      document.getElementById(type + 'CardState').textContent = meta.text;
+      document.getElementById(type + 'Msg').textContent = c.message;
+
+      const qrTag = document.getElementById(type + 'QrTag');
+      const forgetBtn = document.getElementById(type + 'ForgetQrBtn');
+      if (type === 'wifi' && savedQr.wifi?.ssid) {
+        qrTag.hidden = false;
+        qrTag.textContent = `QR Wi-Fi: ${savedQr.wifi.ssid} (${savedQr.wifi.security.toUpperCase()})`;
+        forgetBtn.hidden = false;
+      } else if (type === 'bt' && (savedQr.bt?.address || savedQr.bt?.name)) {
+        qrTag.hidden = false;
+        const label = savedQr.bt.name
+          ? `${savedQr.bt.name}${savedQr.bt.address ? ' • ' + savedQr.bt.address : ''}`
+          : savedQr.bt.address;
+        qrTag.textContent = `QR BT: ${label}`;
+        forgetBtn.hidden = false;
+      } else {
+        qrTag.hidden = true;
+        forgetBtn.hidden = true;
+      }
+
+      const connectBtn = document.getElementById(type + 'ConnectBtn');
+      const reconnectBtn = document.getElementById(type + 'ReconnectBtn');
+      const disconnectBtn = document.getElementById(type + 'DisconnectBtn');
+      const settingsBtn = document.getElementById(type + 'SettingsBtn');
+
+      connectBtn.hidden = c.status !== 'disconnected';
+      reconnectBtn.hidden = c.status !== 'failed';
+      disconnectBtn.hidden = c.status === 'disconnected';
+      disconnectBtn.textContent = c.status === 'connecting' ? 'Batal / Disconnect' : 'Disconnect';
+      settingsBtn.hidden = !(isNativeDeviceLink && (c.needsSettings || c.status === 'failed' || c.status === 'disconnected'));
+    }
+
+    function renderAllConn() {
+      renderConnCard('wifi');
+      renderConnCard('bt');
+    }
+
+    function clearConnTimer(type) {
+      if (conn[type].timerId) {
+        clearTimeout(conn[type].timerId);
+        conn[type].timerId = null;
+      }
+    }
+
+    async function disconnectTransport(type) {
+      const c = conn[type];
+      c.runId++;
+      clearConnTimer(type);
+      c.manualDisconnect = true;
+      c.attempt = 0;
+      c.status = 'disconnected';
+      c.needsSettings = false;
+
+      if (type === 'wifi' && isNativeDeviceLink) {
+        try { await DeviceLinkPlugin.disconnectWifi(); } catch (_) {}
+      }
+
+      c.message = isNativeDeviceLink
+        ? `Sesi ${c.label} diputuskan. Untuk matikan radio telefon, guna Tetapan.`
+        : `Sambungan ${c.label} diputuskan.`;
+      renderConnCard(type);
+      showToast(`${c.label} diputuskan.`);
+    }
+
+    async function runNativeAttempt(type, myRunId) {
+      const c = conn[type];
+      if (c.runId !== myRunId) return;
+
+      try {
+        if (type === 'wifi' && savedQr.wifi?.ssid) {
+          c.message = `Meminta sambungan ke Wi-Fi "${savedQr.wifi.ssid}" (sahkan popup Android)...`;
+          renderConnCard(type);
+
+          const res = await DeviceLinkPlugin.connectWifi({
+            ssid: savedQr.wifi.ssid,
+            password: sessionWifiPassword || savedQr.wifi.password || '',
+            security: savedQr.wifi.security || 'WPA',
+            hidden: Boolean(savedQr.wifi.hidden)
+          });
+          if (c.runId !== myRunId) return;
+
+          if (res?.connected) {
+            c.status = 'connected';
+            c.needsSettings = false;
+            c.message = res.message || `Tersambung ke Wi-Fi ${savedQr.wifi.ssid}.`;
+            renderConnCard(type);
+            showToast(`Wi-Fi ${savedQr.wifi.ssid} disambung.`);
+            return;
+          }
+
+          const autoRetry = document.getElementById('antiDisconnect').checked;
+          if (autoRetry && c.attempt < MAX_RETRIES && !String(res?.message || '').includes('WEP')) {
+            c.attempt++;
+            c.message = `${res?.message || 'Gagal sambung Wi-Fi.'} Cuba semula (${c.attempt}/${MAX_RETRIES})...`;
+            renderConnCard(type);
+            c.timerId = setTimeout(() => runNativeAttempt(type, myRunId), 1000);
+            return;
+          }
+
+          c.status = 'failed';
+          c.needsSettings = true;
+          c.message = `${res?.message || 'Masih tak dapat connect ke Wi-Fi QR.'} Tekan Reconnect selepas semak tetapan.`;
+          renderConnCard(type);
+          showToast('Wi-Fi gagal sambung — butang Reconnect dipaparkan.');
+          return;
+        }
+
+        if (type === 'bt') {
+          const initial = await DeviceLinkPlugin.getStatus();
+          if (c.runId !== myRunId) return;
+          if (!initial?.bluetooth?.permissionGranted) {
+            c.message = 'Meminta kebenaran Bluetooth...';
+            renderConnCard(type);
+            const perm = await DeviceLinkPlugin.requestBluetoothPermission();
+            if (c.runId !== myRunId) return;
+            if (!perm?.granted) {
+              c.status = 'failed';
+              c.needsSettings = true;
+              c.message = 'Kebenaran Bluetooth ditolak. Beri kebenaran kemudian tekan Reconnect.';
+              renderConnCard(type);
+              showToast('Kebenaran Bluetooth diperlukan.');
+              return;
+            }
+          }
+
+          if (savedQr.bt?.address) {
+            c.message = `Memulakan pairing Bluetooth ke ${savedQr.bt.name || savedQr.bt.address}...`;
+            renderConnCard(type);
+            const pairRes = await DeviceLinkPlugin.connectBluetooth({
+              address: savedQr.bt.address,
+              name: savedQr.bt.name || ''
+            });
+            if (c.runId !== myRunId) return;
+
+            if (!pairRes?.initiated) {
+              c.status = 'failed';
+              c.needsSettings = true;
+              c.message = `${pairRes?.message || 'Pairing gagal.'} Tekan Reconnect atau Buka Tetapan Bluetooth.`;
+              renderConnCard(type);
+              showToast('Bluetooth gagal pairing — tekan Reconnect.');
+              return;
+            }
+
+            c.message = pairRes.message || 'Sahkan pairing pada telefon...';
+            renderConnCard(type);
+          }
+        }
+
+        // Semak status sebenar sambungan (polling)
+        let lastInfo = null;
+        for (let i = 0; i < (savedQr.bt?.address && type === 'bt' ? 8 : CHECKS_PER_ATTEMPT); i++) {
+          const status = await DeviceLinkPlugin.getStatus();
+          if (c.runId !== myRunId) return;
+
+          lastInfo = type === 'wifi' ? status?.wifi : status?.bluetooth;
+          if (lastInfo?.connected) {
+            c.status = 'connected';
+            c.needsSettings = false;
+            c.message = type === 'wifi'
+              ? 'Wi-Fi telefon aktif & tersambung.'
+              : 'Peranti Bluetooth audio/headset tersambung.';
+            renderConnCard(type);
+            showToast(`${c.label} berjaya disambung.`);
+            return;
+          }
+          await sleep(POLL_INTERVAL_MS);
+        }
+
+        if (c.runId !== myRunId) return;
+
+        let reason = '';
+        if (type === 'wifi') {
+          reason = !lastInfo?.enabled
+            ? 'Wi-Fi telefon dimatikan.'
+            : 'Belum tersambung ke rangkaian Wi-Fi / meter RT5.';
+        } else {
+          reason = !lastInfo?.enabled
+            ? 'Bluetooth telefon dimatikan.'
+            : 'Belum ada sambungan Bluetooth audio/headset aktif.';
+        }
+
+        const autoRetry = document.getElementById('antiDisconnect').checked;
+        if (autoRetry && c.attempt < MAX_RETRIES) {
+          c.attempt++;
+          c.message = `${reason} Cuba semula (${c.attempt}/${MAX_RETRIES})...`;
+          renderConnCard(type);
+          c.timerId = setTimeout(() => runNativeAttempt(type, myRunId), 800);
+          return;
+        }
+
+        c.status = 'failed';
+        c.needsSettings = true;
+        c.message = `Masih tak dapat connect. ${reason} Tekan Reconnect selepas semak tetapan.`;
+        renderConnCard(type);
+        showToast(`${c.label} gagal sambung — butang Reconnect dipaparkan.`);
+      } catch (err) {
+        if (c.runId !== myRunId) return;
+        c.status = 'failed';
+        c.needsSettings = true;
+        c.message = `Gagal menyemak ${c.label}: ${err?.message || 'Ralat tidak diketahui'}. Tekan Reconnect.`;
+        renderConnCard(type);
+      }
+    }
+
+    function runWebAttempt(type, myRunId) {
+      const c = conn[type];
+      c.timerId = setTimeout(() => {
+        if (c.runId !== myRunId) return;
+        const shouldFail = document.getElementById('simFailChk').checked;
+
+        if (!shouldFail) {
+          const target = type === 'wifi'
+            ? (savedQr.wifi?.ssid ? ` "${savedQr.wifi.ssid}"` : '')
+            : (savedQr.bt?.address ? ` (${savedQr.bt.address})` : '');
+          c.status = 'connected';
+          c.needsSettings = false;
+          c.message = `${c.label}${target} disambung (simulasi preview web).`;
+          renderConnCard(type);
+          showToast(`${c.label} berjaya disambung.`);
+          return;
+        }
+
+        const autoRetry = document.getElementById('antiDisconnect').checked;
+        if (autoRetry && c.attempt < MAX_RETRIES) {
+          c.attempt++;
+          c.message = `Belum berjaya sambung — cuba semula (${c.attempt}/${MAX_RETRIES})...`;
+          renderConnCard(type);
+          runWebAttempt(type, myRunId);
+          return;
+        }
+
+        c.status = 'failed';
+        c.message = `Masih tak dapat connect ke ${c.label}. Tekan Reconnect untuk cuba lagi.`;
+        renderConnCard(type);
+        showToast(`${c.label} gagal sambung — tekan Reconnect.`);
+      }, WEB_CONNECT_MS);
+    }
+
+    function connectTransport(type, isReconnect = false) {
+      const c = conn[type];
+      c.runId++;
+      const myRunId = c.runId;
+      clearConnTimer(type);
+
+      c.manualDisconnect = false;
+      c.attempt = 1;
+      c.status = 'connecting';
+      c.needsSettings = false;
+      c.message = isReconnect
+        ? `Cuba reconnect ${c.label} (1/${MAX_RETRIES})...`
+        : `Menyambung ${c.label}...`;
+      renderConnCard(type);
+
+      if (isNativeDeviceLink) {
+        runNativeAttempt(type, myRunId);
+      } else {
+        runWebAttempt(type, myRunId);
+      }
+    }
+
+    async function openSystemSettings(type) {
+      if (!isNativeDeviceLink) {
+        showToast('Buka Tetapan hanya berfungsi dalam APK Android.');
+        return;
+      }
+      try {
+        if (type === 'wifi') await DeviceLinkPlugin.openWifiSettings();
+        else await DeviceLinkPlugin.openBluetoothSettings();
+      } catch (err) {
+        showToast('Gagal membuka tetapan: ' + (err?.message || type));
+      }
+    }
+
+    ['wifi', 'bt'].forEach(type => {
+      document.getElementById(type + 'ConnectBtn').onclick = () => connectTransport(type, false);
+      document.getElementById(type + 'ReconnectBtn').onclick = () => connectTransport(type, true);
+      document.getElementById(type + 'DisconnectBtn').onclick = () => disconnectTransport(type);
+      document.getElementById(type + 'SettingsBtn').onclick = () => openSystemSettings(type);
+      document.getElementById(type + 'ForgetQrBtn').onclick = () => {
+        savedQr[type] = null;
+        if (type === 'wifi') sessionWifiPassword = '';
+        persistSavedQr();
+        renderConnCard(type);
+        showToast(`Data QR ${conn[type].label} dipadam.`);
+      };
+      document.getElementById(type + 'Pill').onclick = () => {
+        document.getElementById('connPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (conn[type].status === 'failed') connectTransport(type, true);
+        else if (conn[type].status === 'disconnected') connectTransport(type, false);
+      };
+    });
+
+    document.getElementById('connectAllBtn').onclick = () => {
+      const t = document.getElementById('transportSelect').value;
+      if (t.includes('wifi')) connectTransport('wifi', conn.wifi.status === 'failed');
+      if (t.includes('bt')) connectTransport('bt', conn.bt.status === 'failed');
+    };
+
+    document.getElementById('disconnectAllBtn').onclick = () => {
+      disconnectTransport('wifi');
+      disconnectTransport('bt');
+    };
+
+    async function refreshNativeConnectionHealth() {
+      if (!isNativeDeviceLink) return;
+      try {
+        const res = await DeviceLinkPlugin.getStatus();
+        ['wifi', 'bt'].forEach(type => {
+          const c = conn[type];
+          const info = type === 'wifi' ? res?.wifi : res?.bluetooth;
+          if (c.manualDisconnect || c.status === 'connecting') return;
+
+          if (info?.connected && c.status !== 'connected') {
+            c.status = 'connected';
+            c.needsSettings = false;
+            c.message = type === 'wifi'
+              ? 'Wi-Fi telefon aktif & tersambung.'
+              : 'Peranti Bluetooth audio/headset tersambung.';
+            renderConnCard(type);
+          } else if (!info?.connected && c.status === 'connected') {
+            if (document.getElementById('antiDisconnect').checked) {
+              showToast(`${c.label} terputus — cuba reconnect...`);
+              connectTransport(type, true);
+            } else {
+              c.status = 'failed';
+              c.needsSettings = true;
+              c.message = `Sambungan ${c.label} terputus. Tekan Reconnect untuk sambung semula.`;
+              renderConnCard(type);
+            }
+          }
+        });
+      } catch (_) {}
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        refreshNativeConnectionHealth();
+      }
+    });
+    setInterval(refreshNativeConnectionHealth, 5000);
+
+    // ================= QR SCANNER (Wi-Fi & Bluetooth) =================
+    const qrDialog = document.getElementById('qrDialog');
+    const qrVideo = document.getElementById('qrVideo');
+    const qrCanvas = document.getElementById('qrCanvas');
+    const qrOverlayMsg = document.getElementById('qrOverlayMsg');
+    const qrStatusText = document.getElementById('qrStatusText');
+    const qrResultBox = document.getElementById('qrResultBox');
+    const qrStartCamBtn = document.getElementById('qrStartCamBtn');
+    const qrTorchBtn = document.getElementById('qrTorchBtn');
+    const qrFileInput = document.getElementById('qrFileInput');
+
+    const qrState = {
+      mode: 'auto', // auto | wifi | bt
+      stream: null,
+      track: null,
+      torchOn: false,
+      scanTimer: null,
+      decoding: false,
+      showPwd: false,
+      lastParsed: null
+    };
+
+    function setQrTab(mode) {
+      qrState.mode = mode;
+      document.getElementById('qrTabAuto').classList.toggle('active', mode === 'auto');
+      document.getElementById('qrTabWifi').classList.toggle('active', mode === 'wifi');
+      document.getElementById('qrTabBt').classList.toggle('active', mode === 'bt');
+      if (mode === 'wifi') {
+        qrStatusText.textContent = 'Mod Wi-Fi dipilih: halakan kamera ke QR Wi-Fi di skrin motor RT5.';
+      } else if (mode === 'bt') {
+        qrStatusText.textContent = 'Mod Bluetooth dipilih: halakan kamera ke QR Bluetooth di skrin motor RT5.';
+      } else {
+        qrStatusText.textContent = 'Mod Auto: kamera akan mengenal pasti sama ada QR tersebut ialah Wi-Fi atau Bluetooth.';
+      }
+    }
+
+    document.getElementById('qrTabAuto').onclick = () => setQrTab('auto');
+    document.getElementById('qrTabWifi').onclick = () => setQrTab('wifi');
+    document.getElementById('qrTabBt').onclick = () => setQrTab('bt');
+
+    function parseWifiQr(raw) {
+      const text = String(raw || '').trim();
+      if (!/^WIFI:/i.test(text)) return null;
+      const body = text.slice(5);
+      const fields = {};
+      let token = '';
+      let key = null;
+      for (let i = 0; i < body.length; i++) {
+        const ch = body[i];
+        if (ch === '\\' && i + 1 < body.length) {
+          token += body[i + 1];
+          i++;
+          continue;
+        }
+        if (key === null && ch === ':') {
+          key = token.toUpperCase();
+          token = '';
+          continue;
+        }
+        if (ch === ';') {
+          if (key !== null) fields[key] = token;
+          key = null;
+          token = '';
+          continue;
+        }
+        token += ch;
+      }
+      if (key !== null && token) fields[key] = token;
+      if (!fields.S) return null;
+      const rawType = (fields.T || (fields.P ? 'WPA' : 'nopass')).toUpperCase();
+      const security =
+        rawType === 'NOPASS' || rawType === '' ? 'nopass'
+          : rawType.includes('SAE') || rawType === 'WPA3' ? 'SAE'
+          : rawType === 'WEP' ? 'WEP'
+          : 'WPA';
+      return {
+        type: 'wifi',
+        ssid: fields.S,
+        password: fields.P || '',
+        security,
+        hidden: String(fields.H || '').toLowerCase() === 'true',
+        raw: text
+      };
+    }
+
+    function normalizeMac(str) {
+      const clean = String(str || '').replace(/[^0-9a-fA-F]/g, '').toUpperCase();
+      if (clean.length !== 12) return null;
+      return clean.match(/.{2}/g).join(':');
+    }
+
+    function parseBluetoothQr(raw) {
+      const text = String(raw || '').trim();
+      if (!text) return null;
+
+      if (text.startsWith('{') && text.endsWith('}')) {
+        try {
+          const obj = JSON.parse(text);
+          const cand = obj.mac || obj.address || obj.bt || obj.btMac || obj.bluetooth;
+          const name = obj.name || obj.btName || obj.deviceName || '';
+          if (cand) {
+            const m = String(cand).match(/([0-9a-fA-F]{2}[:-]){5}[0-9a-fA-F]{2}|[0-9a-fA-F]{12}/);
+            const mac = m ? normalizeMac(m[0]) : null;
+            if (mac) return { type: 'bt', address: mac, name: String(name), raw: text };
+          }
+          if (name) return { type: 'bt', address: '', name: String(name), raw: text };
+        } catch (_) {}
+      }
+
+      const sepMatch = text.match(/\b([0-9a-fA-F]{2}(?:[:-][0-9a-fA-F]{2}){5})\b/);
+      if (sepMatch) {
+        const mac = normalizeMac(sepMatch[1]);
+        if (mac) {
+          let name = '';
+          const nameMatch = text.match(/(?:name|n|btname)=([^&;\s]+)/i);
+          if (nameMatch) {
+            try { name = decodeURIComponent(nameMatch[1]); } catch (_) { name = nameMatch[1]; }
+          }
+          return { type: 'bt', address: mac, name, raw: text };
+        }
+      }
+
+      const urlMacMatch = text.match(/[?&](?:mac|bt|btmac|addr|address)=([0-9a-fA-F:%-]{12,24})/i);
+      if (urlMacMatch) {
+        let decoded = urlMacMatch[1];
+        try { decoded = decodeURIComponent(decoded); } catch (_) {}
+        const mac = normalizeMac(decoded);
+        if (mac) {
+          let name = '';
+          const nameMatch = text.match(/[?&](?:name|btname)=([^&]+)/i);
+          if (nameMatch) {
+            try { name = decodeURIComponent(nameMatch[1]); } catch (_) { name = nameMatch[1]; }
+          }
+          return { type: 'bt', address: mac, name, raw: text };
+        }
+      }
+
+      const prefixMatch = text.match(/^(?:BT|BLE|MAC)[:=\s-]+([0-9a-fA-F]{12})\b/i);
+      if (prefixMatch) {
+        const mac = normalizeMac(prefixMatch[1]);
+        if (mac) return { type: 'bt', address: mac, name: '', raw: text };
+      }
+      if (/^[0-9a-fA-F]{12}$/.test(text)) {
+        const mac = normalizeMac(text);
+        if (mac) return { type: 'bt', address: mac, name: '', raw: text };
+      }
+
+      const btNamePrefix = text.match(/^BT[:=](.+)$/i);
+      if (btNamePrefix && !/^https?:/i.test(btNamePrefix[1].trim())) {
+        return { type: 'bt', address: '', name: btNamePrefix[1].trim(), raw: text };
+      }
+
+      return null;
+    }
+
+    function parseQrPayload(raw, mode) {
+      const text = String(raw || '').trim();
+      const wifi = parseWifiQr(text);
+      const bt = parseBluetoothQr(text);
+
+      if (mode === 'wifi') {
+        if (wifi) return wifi;
+        if (bt) return { ...bt, mismatch: 'wifi' };
+      } else if (mode === 'bt') {
+        if (bt) return bt;
+        if (wifi) return { ...wifi, mismatch: 'bt' };
+      } else {
+        if (wifi) return wifi;
+        if (bt) return bt;
+      }
+
+      if (/^https?:\/\//i.test(text)) {
+        return { type: 'url', url: text, raw: text };
+      }
+      return { type: 'unknown', raw: text };
+    }
+
+    function stopQrCamera() {
+      if (qrState.scanTimer) {
+        clearInterval(qrState.scanTimer);
+        qrState.scanTimer = null;
+      }
+      if (qrState.stream) {
+        qrState.stream.getTracks().forEach(t => {
+          try { t.stop(); } catch (_) {}
+        });
+        qrState.stream = null;
+      }
+      qrState.track = null;
+      qrState.torchOn = false;
+      qrTorchBtn.hidden = true;
+      qrTorchBtn.textContent = 'Lampu Suluh';
+      qrVideo.srcObject = null;
+      qrStartCamBtn.textContent = 'Mula Kamera';
+      qrOverlayMsg.textContent = 'Kamera dihentikan.';
+    }
+
+    async function decodeCanvas(canvas) {
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx || !canvas.width || !canvas.height) return null;
+
+      if (typeof window.jsQR === 'function') {
+        const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const code = window.jsQR(img.data, img.width, img.height, {
+          inversionAttempts: 'attemptBoth'
+        });
+        if (code && code.data) return code.data;
+      }
+
+      if ('BarcodeDetector' in window) {
+        try {
+          if (!state.barcodeDetector) {
+            state.barcodeDetector = new BarcodeDetector({ formats: ['qr_code'] });
+          }
+          const found = await state.barcodeDetector.detect(canvas);
+          if (found && found.length && found[0].rawValue) return found[0].rawValue;
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function renderQrResult(parsed) {
+      qrState.lastParsed = parsed;
+      qrState.showPwd = false;
+      qrResultBox.hidden = false;
+
+      if (parsed.type === 'wifi') {
+        qrResultBox.className = 'qr-result-box ok';
+        const pwdDisplay = parsed.password ? '••••••••' : '(Tiada kata laluan / Open)';
+        const mismatchNote = parsed.mismatch === 'bt'
+          ? '<div style="color:#fde68a;font-size:12px;margin-bottom:6px;">Ini ialah QR <strong>Wi-Fi</strong> (bukan Bluetooth). Anda masih boleh sambung terus di bawah.</div>'
+          : '';
+        qrResultBox.innerHTML = `
+          ${mismatchNote}
+          <strong>✅ QR Wi-Fi Dikesan</strong>
+          <div class="qr-kv">
+            <span>SSID:</span><code>${escapeHtml(parsed.ssid)}</code>
+            <span>Keselamatan:</span><code>${escapeHtml(parsed.security.toUpperCase())}</code>
+            <span>Kata laluan:</span><code id="qrPwdValue">${escapeHtml(pwdDisplay)}</code>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn primary sm" id="qrApplyWifiBtn" type="button">Sambung Wi-Fi Ini</button>
+            ${parsed.password ? '<button class="btn sm" id="qrTogglePwdBtn" type="button">Tunjuk Kata Laluan</button>' : ''}
+            <button class="btn sm" id="qrRescanBtn" type="button">Imbas Semula</button>
+          </div>
+        `;
+
+        const toggleBtn = document.getElementById('qrTogglePwdBtn');
+        if (toggleBtn) {
+          toggleBtn.onclick = () => {
+            qrState.showPwd = !qrState.showPwd;
+            document.getElementById('qrPwdValue').textContent = qrState.showPwd ? parsed.password : '••••••••';
+            toggleBtn.textContent = qrState.showPwd ? 'Sorok Kata Laluan' : 'Tunjuk Kata Laluan';
+          };
+        }
+
+        document.getElementById('qrApplyWifiBtn').onclick = () => {
+          savedQr.wifi = {
+            ssid: parsed.ssid,
+            security: parsed.security,
+            hidden: parsed.hidden,
+            password: parsed.password
+          };
+          sessionWifiPassword = parsed.password;
+          persistSavedQr();
+          renderConnCard('wifi');
+          qrDialog.close();
+          connectTransport('wifi', false);
+        };
+      } else if (parsed.type === 'bt') {
+        qrResultBox.className = 'qr-result-box ok';
+        const mismatchNote = parsed.mismatch === 'wifi'
+          ? '<div style="color:#fde68a;font-size:12px;margin-bottom:6px;">Ini ialah QR <strong>Bluetooth</strong> (bukan Wi-Fi). Anda masih boleh teruskan pairing di bawah.</div>'
+          : '';
+        qrResultBox.innerHTML = `
+          ${mismatchNote}
+          <strong>✅ QR Bluetooth Dikesan</strong>
+          <div class="qr-kv">
+            <span>Alamat MAC:</span><code>${escapeHtml(parsed.address || '(Tidak disertakan)')}</code>
+            <span>Nama Peranti:</span><code>${escapeHtml(parsed.name || '(Tidak dinyatakan)')}</code>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn primary sm" id="qrApplyBtBtn" type="button">Pair / Sambung Bluetooth</button>
+            <button class="btn sm" id="qrRescanBtn" type="button">Imbas Semula</button>
+          </div>
+        `;
+
+        document.getElementById('qrApplyBtBtn').onclick = () => {
+          savedQr.bt = { address: parsed.address || '', name: parsed.name || '' };
+          persistSavedQr();
+          renderConnCard('bt');
+          qrDialog.close();
+          connectTransport('bt', false);
+        };
+      } else {
+        qrResultBox.className = 'qr-result-box warn';
+        const isUrl = parsed.type === 'url' && /^https?:\/\//i.test(parsed.url || '');
+        qrResultBox.innerHTML = `
+          <strong>⚠️ QR Bukan Format Wi-Fi / Bluetooth Standard</strong>
+          <div style="font-size:12px;color:#fde68a;margin-top:4px;">
+            ${isUrl
+              ? 'QR ini mengandungi pautan web (biasanya link muat turun app rasmi meter).'
+              : 'QR ini mungkin kod khas/proprietari meter motor.'}
+          </div>
+          <div class="qr-raw">${escapeHtml(parsed.raw)}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn sm" id="qrCopyRawBtn" type="button">Salin Teks</button>
+            ${isUrl ? '<button class="btn primary sm" id="qrOpenUrlBtn" type="button">Buka Pautan</button>' : ''}
+            <button class="btn sm" id="qrRescanBtn" type="button">Imbas Semula</button>
+          </div>
+        `;
+        document.getElementById('qrCopyRawBtn').onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(parsed.raw);
+            showToast('Teks QR disalin.');
+          } catch (_) {
+            showToast('Gagal salin teks.');
+          }
+        };
+        const openBtn = document.getElementById('qrOpenUrlBtn');
+        if (openBtn) {
+          openBtn.onclick = () => window.open(parsed.url, '_blank', 'noopener,noreferrer');
+        }
+      }
+
+      const rescanBtn = document.getElementById('qrRescanBtn');
+      if (rescanBtn) {
+        rescanBtn.onclick = () => {
+          qrResultBox.hidden = true;
+          startQrCamera();
+        };
+      }
+    }
+
+    function handleQrDecoded(rawText) {
+      stopQrCamera();
+      const parsed = parseQrPayload(rawText, qrState.mode);
+      renderQrResult(parsed);
+      qrStatusText.textContent = 'QR berjaya dibaca. Semak butiran di bawah.';
+    }
+
+    async function startQrCamera() {
+      stopQrCamera();
+      qrResultBox.hidden = true;
+
+      if (typeof window.jsQR !== 'function' && !('BarcodeDetector' in window)) {
+        qrOverlayMsg.textContent = 'Enjin jsQR tidak dimuatkan (hanya aktif selepas build APK atau jika BarcodeDetector disokong).';
+        qrStatusText.textContent = 'Anda masih boleh uji dengan kotak "Uji teks QR secara manual".';
+        return;
+      }
+
+      if (isNativeDeviceLink) {
+        try {
+          const perm = await DeviceLinkPlugin.requestCameraPermission();
+          if (!perm?.granted) {
+            qrOverlayMsg.textContent = 'Kebenaran kamera ditolak.';
+            qrStatusText.textContent = 'Beri kebenaran Kamera kepada RT5 RideDeck atau guna butang Gambar / Foto.';
+            return;
+          }
+        } catch (_) {}
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        qrOverlayMsg.textContent = 'Kamera tidak tersedia pada pelayar ini.';
+        qrStatusText.textContent = 'Guna butang Gambar / Foto atau tampal teks QR secara manual.';
+        return;
+      }
+
+      try {
+        qrOverlayMsg.textContent = 'Membuka kamera belakang...';
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        });
+        qrState.stream = stream;
+        qrState.track = stream.getVideoTracks()[0] || null;
+        qrVideo.srcObject = stream;
+        await qrVideo.play();
+
+        if (qrState.track && typeof qrState.track.getCapabilities === 'function') {
+          const caps = qrState.track.getCapabilities();
+          if (caps && caps.torch) {
+            qrTorchBtn.hidden = false;
+          }
+        }
+
+        qrStartCamBtn.textContent = 'Henti Kamera';
+        qrOverlayMsg.textContent = 'Mengimbas QR...';
+
+        qrState.scanTimer = setInterval(async () => {
+          if (qrState.decoding || !qrState.stream) return;
+          if (qrVideo.readyState < 2 || !qrVideo.videoWidth) return;
+          qrState.decoding = true;
+          try {
+            const maxDim = 960;
+            const scale = Math.min(1, maxDim / Math.max(qrVideo.videoWidth, qrVideo.videoHeight));
+            qrCanvas.width = Math.round(qrVideo.videoWidth * scale);
+            qrCanvas.height = Math.round(qrVideo.videoHeight * scale);
+            const ctx = qrCanvas.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(qrVideo, 0, 0, qrCanvas.width, qrCanvas.height);
+            const raw = await decodeCanvas(qrCanvas);
+            if (raw) {
+              handleQrDecoded(raw);
+            }
+          } catch (_) {}
+          finally {
+            qrState.decoding = false;
+          }
+        }, 220);
+      } catch (err) {
+        qrOverlayMsg.textContent = 'Gagal buka kamera: ' + (err?.message || 'Permission/device error');
+        qrStatusText.textContent = 'Cuba guna butang Gambar / Foto untuk pilih imej QR.';
+      }
+    }
+
+    function openQrScanner(mode = 'auto') {
+      setQrTab(mode);
+      qrResultBox.hidden = true;
+      document.getElementById('qrManualInput').value = '';
+      qrDialog.showModal();
+      startQrCamera();
+    }
+
+    document.getElementById('scanQrTopBtn').onclick = () => openQrScanner('auto');
+    document.getElementById('wifiScanBtn').onclick = () => openQrScanner('wifi');
+    document.getElementById('btScanBtn').onclick = () => openQrScanner('bt');
+    document.getElementById('closeQrDialogBtn').onclick = () => qrDialog.close();
+    qrDialog.addEventListener('close', stopQrCamera);
+
+    qrStartCamBtn.onclick = () => {
+      if (qrState.stream) stopQrCamera();
+      else startQrCamera();
+    };
+
+    qrTorchBtn.onclick = async () => {
+      if (!qrState.track) return;
+      try {
+        qrState.torchOn = !qrState.torchOn;
+        await qrState.track.applyConstraints({ advanced: [{ torch: qrState.torchOn }] });
+        qrTorchBtn.textContent = qrState.torchOn ? 'Tutup Lampu' : 'Lampu Suluh';
+      } catch (_) {
+        showToast('Lampu suluh tidak disokong pada peranti ini.');
+      }
+    };
+
+    document.getElementById('qrFileBtn').onclick = () => qrFileInput.click();
+    qrFileInput.onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      stopQrCamera();
+      qrStatusText.textContent = 'Membaca QR daripada gambar...';
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = async () => {
+          const maxDim = 1200;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          qrCanvas.width = Math.round(img.width * scale);
+          qrCanvas.height = Math.round(img.height * scale);
+          const ctx = qrCanvas.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0, qrCanvas.width, qrCanvas.height);
+          const raw = await decodeCanvas(qrCanvas);
+          if (raw) {
+            handleQrDecoded(raw);
+          } else {
+            qrResultBox.hidden = false;
+            qrResultBox.className = 'qr-result-box warn';
+            qrResultBox.innerHTML = '<strong>Tiada QR dikesan dalam gambar.</strong><div style="font-size:12px;color:var(--muted);margin-top:4px;">Pastikan gambar jelas, tidak silau, dan keseluruhan kod QR kelihatan.</div>';
+            qrStatusText.textContent = 'Cuba gambar lain atau guna kamera langsung.';
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      qrFileInput.value = '';
+    };
+
+    document.getElementById('qrManualParseBtn').onclick = () => {
+      const raw = document.getElementById('qrManualInput').value.trim();
+      if (!raw) return;
+      handleQrDecoded(raw);
+    };
+
+    // ================= APP LAUNCHER & PICKER =================
+    try {
+      const prefs = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+      document.getElementById('directLaunch').checked = Boolean(prefs.directLaunch);
+    } catch (_) {}
+
+    document.getElementById('directLaunch').onchange = (e) => {
+      localStorage.setItem(PREFS_KEY, JSON.stringify({ directLaunch: e.target.checked }));
+    };
+
+    function getActiveApp() {
+      return state.apps.find(a => a.id === state.activeId) || state.apps[0] || null;
+    }
+
+    function renderCluster() {
+      const app = getActiveApp();
+      const iconBox = document.getElementById('activeIconBox');
+      const title = document.getElementById('activeTitle');
+      const desc = document.getElementById('activeDesc');
+
+      if (!app) {
+        iconBox.innerHTML = '📱';
+        title.textContent = 'Tiada App Dipilih';
+        desc.textContent = 'Tekan "+ Tambah Aplikasi" untuk pilih daripada semua app dalam telefon anda.';
+        return;
+      }
+
+      iconBox.innerHTML = renderIconHtml(app.icon);
+      title.textContent = app.name;
+      desc.textContent = app.packageName || app.url || app.desc || 'Sedia dilancarkan.';
+    }
+
+    async function launchAppItem(app) {
+      if (!app) {
+        showToast('Sila tambah & pilih satu aplikasi dahulu.');
+        return;
+      }
+      if (app.packageName && isNativeAndroid) {
+        try {
+          await InstalledAppsPlugin.launchApp({ packageName: app.packageName });
+        } catch (err) {
+          showToast('Tidak dapat membuka app: ' + (err?.message || app.name));
+        }
+        return;
+      }
+      if (app.url) {
+        window.open(app.url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      showToast('App asli hanya boleh dibuka dalam APK Android.');
+    }
+
+    function renderApps() {
+      const grid = document.getElementById('appsGrid');
+      grid.innerHTML = '';
+
+      if (!state.apps.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-apps';
+        empty.textContent = 'Belum ada app dipilih. Tekan "+ Tambah Aplikasi" di atas.';
+        grid.appendChild(empty);
+        return;
+      }
+
+      state.apps.forEach(app => {
+        const wrap = document.createElement('div');
+        wrap.style.position = 'relative';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'app-tile' + (app.id === state.activeId ? ' active' : '');
+        btn.innerHTML = `
+          <div class="app-icon">${renderIconHtml(app.icon)}</div>
+          <div class="app-meta">
+            <strong>${escapeHtml(app.name)}</strong>
+            <small>${escapeHtml(app.packageName || app.url || 'Shortcut')}</small>
+          </div>
+        `;
+        btn.onclick = () => {
+          state.activeId = app.id;
+          renderApps();
+          renderCluster();
+          if (document.getElementById('directLaunch').checked) {
+            launchAppItem(app);
+          }
+        };
+        wrap.appendChild(btn);
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'remove-app';
+        del.title = 'Buang dari senarai';
+        del.textContent = '×';
+        del.onclick = (e) => {
+          e.stopPropagation();
+          state.apps = state.apps.filter(x => x.id !== app.id);
+          if (state.activeId === app.id) state.activeId = state.apps[0]?.id || null;
+          saveApps();
+          renderApps();
+          renderCluster();
+        };
+        wrap.appendChild(del);
+
+        grid.appendChild(wrap);
+      });
+    }
+
+    const dialog = document.getElementById('pickerDialog');
+    const tabInstalled = document.getElementById('tabInstalled');
+    const tabManual = document.getElementById('tabManual');
+    const installedPane = document.getElementById('installedPane');
+    const manualPane = document.getElementById('manualPane');
+    const installedFooter = document.getElementById('installedFooter');
+    const pickerList = document.getElementById('pickerList');
+    const pickerStatus = document.getElementById('pickerStatus');
+    const pickerCount = document.getElementById('pickerCount');
+    const pickerSearch = document.getElementById('pickerSearch');
+    const includeSystemChk = document.getElementById('includeSystemChk');
+    const webOnlyBanner = document.getElementById('webOnlyBanner');
+
+    function setTab(mode) {
+      const isInst = mode === 'installed';
+      tabInstalled.classList.toggle('active', isInst);
+      tabManual.classList.toggle('active', !isInst);
+      installedPane.hidden = !isInst;
+      installedFooter.hidden = !isInst;
+      manualPane.hidden = isInst;
+    }
+
+    tabInstalled.onclick = () => setTab('installed');
+    tabManual.onclick = () => setTab('manual');
+
+    function updateSelectedText() {
+      document.getElementById('selectedCountText').textContent = `${state.draftSelected.size} app dipilih`;
+    }
+
+    function renderPickerList() {
+      const q = pickerSearch.value.trim().toLowerCase();
+      const showSys = includeSystemChk.checked;
+      const all = state.installedCache || [];
+
+      const filtered = all.filter(app => {
+        if (!showSys && app.isSystem) return false;
+        if (!q) return true;
+        return app.name.toLowerCase().includes(q) || app.packageName.toLowerCase().includes(q);
+      });
+
+      pickerCount.textContent = all.length
+        ? `Menunjukkan ${filtered.length} daripada ${all.length} aplikasi`
+        : '';
+
+      pickerList.innerHTML = '';
+      if (!filtered.length) {
+        if (all.length) {
+          pickerStatus.hidden = false;
+          pickerStatus.textContent = 'Tiada aplikasi sepadan dengan carian.';
+        }
+        return;
+      }
+
+      pickerStatus.hidden = true;
+      filtered.forEach(app => {
+        const checked = state.draftSelected.has(app.packageName);
+        const label = document.createElement('label');
+        label.className = 'picker-item' + (checked ? ' selected' : '');
+        label.innerHTML = `
+          <input type="checkbox" ${checked ? 'checked' : ''} />
+          <div class="app-icon">${renderIconHtml(app.icon)}</div>
+          <div class="app-meta">
+            <strong>${escapeHtml(app.name)}</strong>
+            <small>${escapeHtml(app.packageName)}</small>
+          </div>
+        `;
+        const cb = label.querySelector('input');
+        cb.onchange = () => {
+          if (cb.checked) state.draftSelected.add(app.packageName);
+          else state.draftSelected.delete(app.packageName);
+          label.classList.toggle('selected', cb.checked);
+          updateSelectedText();
+        };
+        pickerList.appendChild(label);
+      });
+    }
+
+    async function loadInstalledApps(force = false) {
+      if (!isNativeAndroid) {
+        webOnlyBanner.hidden = false;
+        pickerStatus.hidden = false;
+        pickerStatus.textContent = 'Build projek ini sebagai APK Android di GitHub Actions untuk mengimbas semua app telefon secara automatik.';
+        pickerList.innerHTML = '';
+        pickerCount.textContent = '';
+        return;
+      }
+
+      webOnlyBanner.hidden = true;
+      if (state.installedCache && !force) {
+        pickerStatus.hidden = true;
+        renderPickerList();
+        return;
+      }
+
+      pickerList.innerHTML = '';
+      pickerCount.textContent = '';
+      pickerStatus.hidden = false;
+      pickerStatus.textContent = 'Mengimbas semua aplikasi dalam telefon...';
+
+      try {
+        const res = await InstalledAppsPlugin.getApps({
+          includeIcons: true,
+          includeSystem: true
+        });
+        state.installedCache = Array.isArray(res?.apps) ? res.apps : [];
+        pickerStatus.hidden = state.installedCache.length > 0;
+        if (!state.installedCache.length) {
+          pickerStatus.textContent = 'Tiada aplikasi dijumpai.';
+        }
+        renderPickerList();
+      } catch (err) {
+        pickerStatus.hidden = false;
+        pickerStatus.textContent = 'Gagal membaca app: ' + (err?.message || 'Ralat tidak diketahui');
+      }
+    }
+
+    document.getElementById('openPickerBtn').onclick = () => {
+      state.draftSelected = new Set(
+        state.apps.filter(a => a.packageName).map(a => a.packageName)
+      );
+      pickerSearch.value = '';
+      updateSelectedText();
+      setTab('installed');
+      dialog.showModal();
+      loadInstalledApps(false);
+    };
+
+    document.getElementById('closeDialogBtn').onclick = () => dialog.close();
+    document.getElementById('cancelPickerBtn').onclick = () => dialog.close();
+    document.getElementById('rescanBtn').onclick = () => loadInstalledApps(true);
+    pickerSearch.oninput = renderPickerList;
+    includeSystemChk.onchange = renderPickerList;
+
+    document.getElementById('savePickerBtn').onclick = () => {
+      if (!isNativeAndroid) {
+        dialog.close();
+        return;
+      }
+      const cacheMap = new Map((state.installedCache || []).map(a => [a.packageName, a]));
+      const manualApps = state.apps.filter(a => !a.packageName);
+      const existingByPkg = new Map(
+        state.apps.filter(a => a.packageName).map(a => [a.packageName, a])
+      );
+
+      const keptNative = [];
+      state.draftSelected.forEach(pkg => {
+        if (existingByPkg.has(pkg)) {
+          keptNative.push(existingByPkg.get(pkg));
+        } else if (cacheMap.has(pkg)) {
+          const info = cacheMap.get(pkg);
+          keptNative.push({
+            id: 'pkg_' + pkg,
+            name: info.name,
+            packageName: pkg,
+            icon: info.icon || '📱',
+            isSystem: Boolean(info.isSystem)
+          });
+        }
+      });
+
+      state.apps = [...keptNative, ...manualApps];
+      if (!state.apps.some(a => a.id === state.activeId)) {
+        state.activeId = state.apps[0]?.id || null;
+      }
+      saveApps();
+      renderApps();
+      renderCluster();
+      dialog.close();
+      showToast(`${keptNative.length} aplikasi disimpan.`);
+    };
+
+    document.getElementById('manualForm').onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById('manualName').value.trim();
+      if (!name) return;
+      const item = {
+        id: 'url_' + Date.now(),
+        name,
+        icon: document.getElementById('manualIcon').value.trim() || '📱',
+        url: document.getElementById('manualUrl').value.trim(),
+        desc: document.getElementById('manualDesc').value.trim() || 'Shortcut manual'
+      };
+      state.apps.push(item);
+      state.activeId = item.id;
+      saveApps();
+      renderApps();
+      renderCluster();
+      e.target.reset();
+      document.getElementById('manualIcon').value = '📱';
+      dialog.close();
+      showToast(`"${name}" ditambah.`);
+    };
+
+    document.getElementById('exportAppsBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(state.apps, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rt5-apps.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    const importFileInput = document.getElementById('importFileInput');
+    document.getElementById('importAppsBtn').onclick = () => importFileInput.click();
+    importFileInput.onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (Array.isArray(data)) {
+          state.apps = data;
+          state.activeId = data[0]?.id || null;
+          saveApps();
+          renderApps();
+          renderCluster();
+          showToast('Senarai berjaya diimport.');
+        }
+      } catch (_) {
+        showToast('Fail JSON tidak sah.');
+      }
+      importFileInput.value = '';
+    };
+
+    document.getElementById('launchBtn').onclick = () => launchAppItem(getActiveApp());
+
+    document.getElementById('resSelect').onchange = (e) => {
+      document.getElementById('resLabel').textContent = e.target.value;
+    };
+
+    document.getElementById('fullscreenBtn').onclick = async () => {
+      try {
+        if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch (_) {}
+    };
+
+    document.getElementById('lockBtn').onclick = (e) => {
+      state.locked = !state.locked;
+      e.target.textContent = state.locked ? 'Buka Kunci Sentuh' : 'Kunci Sentuh';
+      document.getElementById('modeLabel').textContent = state.locked ? 'LOCKED FOCUS' : 'SINGLE APP';
+    };
+
+    document.getElementById('wakeBtn').onclick = async () => {
+      const wakeState = document.getElementById('wakeState');
+      const wakeDot = document.getElementById('wakeDot');
+      try {
+        if (!state.wakeLock && 'wakeLock' in navigator) {
+          state.wakeLock = await navigator.wakeLock.request('screen');
+          wakeState.textContent = 'ON';
+          wakeDot.className = 'dot ok';
+          state.wakeLock.addEventListener('release', () => {
+            state.wakeLock = null;
+            wakeState.textContent = 'Auto';
+            wakeDot.className = 'dot warn';
+          });
+        } else if (state.wakeLock) {
+          await state.wakeLock.release();
+        }
+      } catch (_) {
+        wakeState.textContent = 'Tak disokong';
+      }
+    };
+
+    function tickClock() {
+      document.getElementById('clock').textContent =
+        new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    renderAllConn();
+    renderApps();
+    renderCluster();
+    tickClock();
+    setInterval(tickClock, 1000);
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>RT5 RideDeck</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131c35;
+      --panel-2: #192546;
+      --text: #eef3ff;
+      --muted: #9fb0d6;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #182852, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rotate-banner {
+      display: none;
+      background: #2b1d07;
+      color: #fde68a;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 8px 14px;
+      font-size: 13px;
+      text-align: center;
+    }
+    @media (orientation: portrait) {
+      .rotate-banner { display: block; }
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      background: rgba(11, 16, 32, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .badge.native {
+      background: rgba(34, 197, 94, 0.15);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .status-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      color: var(--text);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #64748b;
+      flex-shrink: 0;
+    }
+    .dot.ok { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .dot.warn { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
+    .dot.err { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
+    .dot.connecting {
+      background: var(--warn);
+      box-shadow: 0 0 8px var(--warn);
+      animation: pulseDot 1s infinite ease-in-out;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.45fr 1.05fr;
+      gap: 16px;
+      padding: 16px 18px 20px;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 820px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      min-width: 0;
+    }
 
     .conn-panel {
       grid-column: 1 / -1;
