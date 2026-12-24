@@ -27,10 +27,80 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Add Android platform & sync web files
+      - name: Add Android platform
+        run: npx cap add android
+
+      - name: Inject native plugins & patch manifest
         run: |
-          npx cap add android
-          npx cap sync android
+          mkdir -p android/app/src/main/java/com/ridedeck/rt5
+          cp android-overlay/InstalledAppsPlugin.java android/app/src/main/java/com/ridedeck/rt5/
+          cp android-overlay/DeviceLinkPlugin.java android/app/src/main/java/com/ridedeck/rt5/
+          cp android-overlay/MainActivity.java android/app/src/main/java/com/ridedeck/rt5/
+          python3 - <<'EOF'
+          import re, xml.etree.ElementTree as ET
+
+          path = "android/app/src/main/AndroidManifest.xml"
+          with open(path, "r", encoding="utf-8") as f:
+              content = f.read()
+
+          def add_permission(text, perm_tag, check_substr):
+              if check_substr not in text:
+                  return text.replace("</manifest>", f"    {perm_tag}\n</manifest>")
+              return text
+
+          content = add_permission(
+              content,
+              '<uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />',
+              "android.permission.QUERY_ALL_PACKAGES"
+          )
+          content = add_permission(
+              content,
+              '<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />',
+              "android.permission.ACCESS_NETWORK_STATE"
+          )
+          content = add_permission(
+              content,
+              '<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />',
+              "android.permission.ACCESS_WIFI_STATE"
+          )
+          content = add_permission(
+              content,
+              '<uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />',
+              'android.permission.BLUETOOTH"'
+          )
+          content = add_permission(
+              content,
+              '<uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />',
+              "android.permission.BLUETOOTH_CONNECT"
+          )
+
+          if "<queries>" not in content:
+              queries = (
+                  "    <queries>\n"
+                  "        <intent>\n"
+                  '            <action android:name="android.intent.action.MAIN" />\n'
+                  '            <category android:name="android.intent.category.LAUNCHER" />\n'
+                  "        </intent>\n"
+                  "    </queries>\n"
+              )
+              content = content.replace("</manifest>", queries + "</manifest>")
+
+          if "android:screenOrientation" not in content:
+              content = re.sub(
+                  r'(<activity\b[^>]*android:name="(?:\.|com\.ridedeck\.rt5\.)MainActivity")',
+                  r'\1\n            android:screenOrientation="sensorLandscape"',
+                  content,
+                  count=1
+              )
+
+          ET.fromstring(content)
+          with open(path, "w", encoding="utf-8") as f:
+              f.write(content)
+          print("AndroidManifest.xml updated successfully.")
+          EOF
+
+      - name: Sync Capacitor Android
+        run: npx cap sync android
 
       - name: Build Debug APK
         working-directory: android
